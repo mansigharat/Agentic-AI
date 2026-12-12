@@ -93,7 +93,7 @@ system_message = {
     "content" : system_prompt
 }
 
-reader = PdfReader(r"resumes\Juilee_Gund_Cybersecurity_Resume.pdf")
+reader = PdfReader(r"resumes\Mansi Gharat Resume.pdf")
 
 text = ""
 
