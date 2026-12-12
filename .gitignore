@@ -1,4 +1,12 @@
-venv
+
+# Virtual environment
+venv/
+
+# Environment variables
 .env
-resumes
+
+# Resume files
+resumes/
+
+# VS Code temporary files
 tempCodeRunnerFile.py
