@@ -14,28 +14,28 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-my_api_key = os.getenv("GROQ_API_KEY")
+MY_API_KEY = os.getenv("GROQ_API_KEY")
 
-if not my_api_key:
+if not MY_API_KEY:
     raise ValueError("Where is api key bro???")
 
-client = Groq(api_key=my_api_key)
+client = Groq(api_key=MY_API_KEY)
 model = "openai/gpt-oss-120b"
 
 class Resume(BaseModel):
-    skills : str = Field()
+    skills: str = Field()
     experience: int = Field(
     ge=0,
     le=35,
     description="Number of years of professional work experience. Return 0 if no professional experience is mentioned."
 )
-    projects : str
-    percentage : int = Field(ge=0,le=100)
+    projects: str
+    percentage: int = Field(ge=0,le=100)
 
 schema = Resume.model_json_schema()
 
 response_format={
-    "type" : "json_object"
+    "type": "json_object"
 }
 
 hr_requirements = """
@@ -89,8 +89,8 @@ Do not include explanations outside the JSON.
 """
 
 system_message = {
-    "role" : "system",
-    "content" : system_prompt
+    "role": "system",
+    "content": system_prompt
 }
 
 reader = PdfReader(r"resumes\Mansi Gharat Resume.pdf")
@@ -111,11 +111,10 @@ message={
 
 messages=[system_message,message]
 
-response= client.chat.completions.create(model=model, messages=messages, response_format= response_format)
+response= client.chat.completions.create(model=model, messages=messages, response_format=response_format)
 
 result = response.choices[0].message.content
 
 ticket = Resume.model_validate_json(result)
 
 pprint(ticket.model_dump())
-
