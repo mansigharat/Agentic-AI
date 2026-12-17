@@ -1,16 +1,16 @@
 import os
 from time import sleep
-
 from dotenv import load_dotenv
 from groq import Groq
 
 load_dotenv()
-my_api_key = os.getenv("GROQ_API_KEY")
 
-if not my_api_key:
-    raise ValueError("Api key is not found")
+MY_API_KEY = os.getenv("GROQ_API_KEY")
 
-client = Groq(api_key=my_api_key)
+if not MY_API_KEY:
+    raise ValueError("API not found")
+
+client = Groq(api_key=MY_API_KEY)
 model = "openai/gpt-oss-120b"
 
 JD = """

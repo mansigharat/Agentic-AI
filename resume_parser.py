@@ -1,4 +1,3 @@
-
 import os
 import json
 import time
@@ -20,12 +19,12 @@ RESUME_FOLDER = BASE_DIR / "resumes"
 
 load_dotenv(BASE_DIR / ".env")
 
-my_api_key = os.getenv("GROQ_API_KEY")
+MY_API_KEY = os.getenv("GROQ_API_KEY")
 
-if not my_api_key:
+if not MY_API_KEY:
     raise ValueError("API key kaha hai bhai")
 
-client = Groq(api_key=my_api_key)
+client = Groq(api_key=MY_API_KEY)
 
 model = "openai/gpt-oss-120b"
 
