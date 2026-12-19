@@ -11,3 +11,7 @@ resumes/
 # VS Code temporary files
 tempCodeRunnerFile.py
 tempCodeRunnerFile*
+
+pyproject.toml
+
+uv.lock
