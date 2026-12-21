@@ -6,12 +6,13 @@ from groq import Groq
 import re
 
 load_dotenv()
-my_api_key=os.getenv("GROQ_API_KEY")
 
-if not my_api_key:
+MY_API_KEY = os.getenv("GROQ_API_KEY")
+
+if not MY_API_KEY:
     raise ValueError("API key kaha hai bhai")
 
-client=Groq(api_key=my_api_key)
+client = Groq(api_key=MY_API_KEY)
 model="openai/gpt-oss-120b"
 
 def get_product_price(product):
@@ -21,7 +22,7 @@ def get_product_price(product):
         return 500
     else:
         return 0
-    
+
 def calculator(expression):
     try:
         return eval(expression)
@@ -160,10 +161,8 @@ def run_agent(question):
             sleep(5)
 
 
-
 prompt="""
 I have 5000 rupees. What is the price of an iphone 17?
 and how much money will I have left?
 """
 run_agent(prompt)
-
